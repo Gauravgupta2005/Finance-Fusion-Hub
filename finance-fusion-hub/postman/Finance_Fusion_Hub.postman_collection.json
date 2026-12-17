@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Finance Fusion Hub API",
+    "description": "Complete RESTful API collection covering Auth, Users, Dashboard, Income, Expenses, Transactions, Budgets, Savings Goals, and Reports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"password\": \"secret123\",\n  \"currency\": \"INR\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav@example.com\",\n  \"password\": \"secret123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Users - Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/users/profile"
+      }
+    },
+    {
+      "name": "Dashboard - Get Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard"
+      }
+    },
+    {
+      "name": "Income - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/income",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 75000,\n  \"category\": \"Salary\",\n  \"source\": \"Tech Solutions Pvt Ltd\",\n  \"description\": \"Monthly salary credit\",\n  \"date\": \"2026-12-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Income - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/income"
+      }
+    },
+    {
+      "name": "Expenses - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 1850,\n  \"category\": \"Food\",\n  \"description\": \"Weekly groceries\",\n  \"date\": \"2026-12-05\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Expenses - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/expenses"
+      }
+    },
+    {
+      "name": "Transactions - List All",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/transactions"
+      }
+    },
+    {
+      "name": "Budgets - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/budgets",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"Food\",\n  \"limit\": 8000,\n  \"month\": 12,\n  \"year\": 2026\n}"
+        }
+      }
+    },
+    {
+      "name": "Budgets - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/budgets?month=12&year=2026"
+      }
+    },
+    {
+      "name": "Savings - Create Goal",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/savings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalName\": \"Emergency Reserve\",\n  \"targetAmount\": 100000,\n  \"currentAmount\": 25000,\n  \"deadline\": \"2027-06-30\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Reports - Overview",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/reports"
+      }
+    }
+  ]
+}

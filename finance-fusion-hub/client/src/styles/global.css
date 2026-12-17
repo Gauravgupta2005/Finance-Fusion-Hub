@@ -1,0 +1,151 @@
+body {
+  font-family: var(--ff-font-sans);
+  background-color: var(--ff-bg);
+  color: var(--ff-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ff-text);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ff-editorial-title {
+  font-family: var(--ff-font-editorial);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ff-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+a {
+  color: var(--ff-primary);
+  text-decoration: none;
+  transition: color var(--ff-transition);
+}
+
+a:hover {
+  color: var(--ff-primary-hover);
+}
+
+/* Bootstrap Button Overrides */
+.btn {
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: var(--ff-radius-sm);
+  padding: 0.56rem 1.05rem;
+  transition: all var(--ff-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.btn-primary,
+.btn-ff-primary {
+  background-color: var(--ff-primary);
+  border-color: var(--ff-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-ff-primary:hover,
+.btn-ff-primary:focus {
+  background-color: var(--ff-primary-hover);
+  border-color: var(--ff-primary-hover);
+  color: #ffffff;
+}
+
+.btn-primary:disabled,
+.btn-ff-primary:disabled {
+  background-color: #6b857e;
+  border-color: #6b857e;
+}
+
+.btn-ff-accent {
+  background-color: var(--ff-accent);
+  border-color: var(--ff-accent);
+  color: #ffffff;
+}
+
+.btn-ff-accent:hover,
+.btn-ff-accent:focus {
+  background-color: var(--ff-accent-hover);
+  border-color: var(--ff-accent-hover);
+  color: #ffffff;
+}
+
+.btn-ff-outline {
+  background-color: var(--ff-surface);
+  border: 1px solid var(--ff-border-strong);
+  color: var(--ff-text);
+}
+
+.btn-ff-outline:hover {
+  background-color: var(--ff-surface-subtle);
+  border-color: var(--ff-primary);
+  color: var(--ff-primary);
+}
+
+.btn-ff-ghost {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--ff-text-muted);
+}
+
+.btn-ff-ghost:hover {
+  background-color: var(--ff-primary-soft);
+  color: var(--ff-primary);
+}
+
+/* Form Controls */
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ff-text);
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--ff-surface);
+  border: 1px solid var(--ff-border-strong);
+  border-radius: var(--ff-radius-sm);
+  color: var(--ff-text);
+  font-size: 0.92rem;
+  padding: 0.56rem 0.82rem;
+  transition: border-color var(--ff-transition), box-shadow var(--ff-transition);
+}
+
+.form-select {
+  padding-right: 2.25rem;
+}
+
+.form-select-sm {
+  padding: 0.35rem 2rem 0.35rem 0.65rem;
+  font-size: 0.86rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ff-primary);
+  box-shadow: 0 0 0 3px rgba(23, 63, 53, 0.12);
+  background-color: var(--ff-surface);
+  color: var(--ff-text);
+}
+
+.form-control::placeholder {
+  color: var(--ff-text-subtle);
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+}
